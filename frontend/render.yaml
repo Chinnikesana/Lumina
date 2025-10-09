@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: lumina-backend
+    env: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 10000
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: ANON_KEY
+        sync: false
+      - key: SERVICE_ROLE_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY2
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ALGORITHM
+        sync: false
+      - key: JWT_EXPIRE_MINUTES
+        sync: false
+      - key: ENVIRONMENT
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY_NARRATION
+        sync: false
+
+  - type: web
+    name: lumina-frontend
+    env: node
+    buildCommand: cd frontend && npm install && npm run build
+    startCommand: cd frontend && npm run preview -- --port 10000
+    envVars:
+      - key: VITE_API_URL
+        value: https://lumina-backend.onrender.com
+      - key: VITE_SUPABASE_URL
+        value: https://iugobqbmzrpuzftgtlpv.supabase.co
+      - key: VITE_SUPABASE_ANON_KEY
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml1Z29icWJtenJwdXpmdGd0bHB2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg2NTIyNzUsImV4cCI6MjA3NDIyODI3NX0.FeDvmlp-l8EO5F_lNJq8uLgRDSOBHjRlyo3S9u_p34E
