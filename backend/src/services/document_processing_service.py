@@ -86,11 +86,26 @@ def build_detailed_prompt(context: Optional[str], chunk: Dict[str, Any], clean_t
         "}}"
     )
 
-llm_gemini = ChatGoogleGenerativeAI(
+# Primary Gemini instance for summaries (using original API key)
+llm_gemini_summary = ChatGoogleGenerativeAI(
     model="gemini-2.5-pro",
     google_api_key=settings.GOOGLE_API_KEY,
     temperature=0.4
 )
+
+# Secondary Gemini instance for narration (using new API key)
+llm_gemini_narration = None
+if settings.GOOGLE_API_KEY_NARRATION:
+    try:
+        llm_gemini_narration = ChatGoogleGenerativeAI(
+            model="gemini-2.5-flash",
+            google_api_key=settings.GOOGLE_API_KEY_NARRATION,
+            temperature=0.5
+        )
+        logger.info("Secondary Gemini instance initialized for narration")
+    except Exception as e:
+        logger.warning(f"Failed to initialize secondary Gemini instance: {e}")
+        llm_gemini_narration = None
 
 # Define default headers to be sent with every OpenRouter request
 openrouter_headers = {
@@ -143,62 +158,141 @@ class GraphState(TypedDict):
 
 # --- 3. Graph Node Definitions ---
 
+# def parse_document_node(state: GraphState) -> Dict[str, Any]:
+#     """Parses text, layout, AND tables from the document."""
+#     logger.info(f"NODE[parse_document]: Starting for path: {state['local_path']}")
+#     try:
+#         doc = layout(state['local_path'])
+#         markdown_text = doc._.markdown
+#         if markdown_text:
+#             supabase_client.table('documents').update({
+#                 'doc_content': markdown_text
+#             }).eq('document_id', state['document_id']).execute()
+#             logger.info(f"NODE[parse_document]: Saved markdown content ({len(markdown_text)} chars) to documents table.")
+#         # --- END NEW ---
+#         # Collect both text spans and tables as unified segments and then sort by page,y to preserve natural order.
+#         all_segments, bbox_index, counter = [], {}, 1
+        
+#         for span in doc.spans.get("layout", []):
+#             if not span.text.strip(): continue
+#             span_layout = span._.layout
+#             seg_id = f"seg_{counter}"
+#             bbox = {"x": span_layout.x, "y": span_layout.y, "width": span_layout.width, "height": span_layout.height, "page_no": span_layout.page_no}
+#             segment = {"id": seg_id, "text": span.text, "label": span.label_, "bbox": bbox}
+#             all_segments.append(segment)
+#             bbox_index[seg_id] = segment
+#             counter += 1
+
+#         for table in doc._.tables:
+#             seg_id = f"seg_{counter}"
+#             try:
+#                 # Try to convert table to markdown with error handling
+#                 table_md = table.to_markdown()
+#                 if not table_md or table_md.strip() == "":
+#                     # Fallback: create simple text representation
+#                     table_text = "Table data:\n"
+#                     for row_idx, row in enumerate(table.cells):
+#                         row_text = " | ".join([cell.text.strip() for cell in row if cell.text.strip()])
+#                         if row_text:
+#                             table_text += f"Row {row_idx + 1}: {row_text}\n"
+#                     table_md = table_text
+#             except Exception as e:
+#                 logger.warning(f"Failed to convert table to markdown: {e}")
+#                 # Fallback: extract text from table cells
+#                 table_text = "Table content: "
+#                 try:
+#                     for row in table.cells:
+#                         for cell in row:
+#                             if cell.text.strip():
+#                                 table_text += cell.text.strip() + " "
+#                 except:
+#                     table_text = "Table data could not be extracted"
+#                 table_md = table_text
+            
+#             bbox_ref = table.cells[0][0]._.layout if table.cells and table.cells[0] else None
+#             bbox = {"x": bbox_ref.x, "y": bbox_ref.y, "width": bbox_ref.width, "height": bbox_ref.height, "page_no": table.page_no} if bbox_ref else None
+#             segment = {"id": seg_id, "text": f"The following is a data table:\n\n{table_md}", "label": "table", "bbox": bbox}
+#             all_segments.append(segment)
+#             bbox_index[seg_id] = segment
+#             counter += 1
+            
+#         all_segments.sort(key=lambda s: ((s['bbox'] or {}).get('page_no', 0), (s['bbox'] or {}).get('y', 0)))
+#         parsed_data = {"text_segments": all_segments, "bounding_box_index": bbox_index}
+#         logger.info(f"NODE[parse_document]: Successfully parsed {len(all_segments)} segments (including tables).")
+#         # Concise debug preview of ordering and labels
+#         try:
+#             preview = [
+#                 {
+#                     "id": s["id"],
+#                     "label": s.get("label"),
+#                     "page": s.get("page"),
+#                     "y": (s.get("bbox") or {}).get("y"),
+#                     "text_preview": (s.get("text") or "")[:60]
+#                 }
+#                 for s in all_segments[:10]
+#             ]
+#             print("[parse_document] first_10_segments:", json.dumps(preview, ensure_ascii=False))
+#         except Exception:
+#             pass
+#         return {"parsed_data": parsed_data}
+#     except Exception as e:
+#         logger.error(f"NODE[parse_document]: CRITICAL FAILURE: {e}"); traceback.print_exc(); raise
+
 def parse_document_node(state: GraphState) -> Dict[str, Any]:
-    """Parses text, layout, AND tables from the document."""
+    """
+    Parses text and layout elements from the document, skipping table processing for stability.
+    It also saves the full markdown content to the documents table.
+    """
     logger.info(f"NODE[parse_document]: Starting for path: {state['local_path']}")
     try:
         doc = layout(state['local_path'])
+        
+        # Save the full markdown text of the document
         markdown_text = doc._.markdown
         if markdown_text:
             supabase_client.table('documents').update({
                 'doc_content': markdown_text
             }).eq('document_id', state['document_id']).execute()
             logger.info(f"NODE[parse_document]: Saved markdown content ({len(markdown_text)} chars) to documents table.")
-        # --- END NEW ---
-        # Collect both text spans and tables as unified segments and then sort by page,y to preserve natural order.
+
         all_segments, bbox_index, counter = [], {}, 1
         
+        # Collect all text-based spans from the document layout
         for span in doc.spans.get("layout", []):
-            if not span.text.strip(): continue
+            if not span.text.strip():
+                continue
+            
             span_layout = span._.layout
             seg_id = f"seg_{counter}"
-            bbox = {"x": span_layout.x, "y": span_layout.y, "width": span_layout.width, "height": span_layout.height, "page_no": span_layout.page_no}
-            segment = {"id": seg_id, "text": span.text, "label": span.label_, "bbox": bbox}
-            all_segments.append(segment)
-            bbox_index[seg_id] = segment
-            counter += 1
-
-        for table in doc._.tables:
-            seg_id = f"seg_{counter}"
-            table_md = table.to_markdown().strip()
-            bbox_ref = table.cells[0][0]._.layout if table.cells and table.cells[0] else None
-            bbox = {"x": bbox_ref.x, "y": bbox_ref.y, "width": bbox_ref.width, "height": bbox_ref.height, "page_no": table.page_no} if bbox_ref else None
-            segment = {"id": seg_id, "text": f"The following is a data table:\n\n{table_md}", "label": "table", "bbox": bbox}
+            bbox = {
+                "x": span_layout.x, "y": span_layout.y,
+                "width": span_layout.width, "height": span_layout.height,
+                "page_no": span_layout.page_no
+            }
+            segment = {
+                "id": seg_id,
+                "text": span.text,
+                "label": span.label_,
+                "bbox": bbox,
+                "page": span_layout.page_no
+            }
             all_segments.append(segment)
             bbox_index[seg_id] = segment
             counter += 1
             
-        all_segments.sort(key=lambda s: ((s['bbox'] or {}).get('page_no', 0), (s['bbox'] or {}).get('y', 0)))
+        # Sort all collected segments by page and vertical position to maintain the original document order
+        all_segments.sort(key=lambda s: (s.get('page', 0), (s.get('bbox') or {}).get('y', 0)))
+        
         parsed_data = {"text_segments": all_segments, "bounding_box_index": bbox_index}
-        logger.info(f"NODE[parse_document]: Successfully parsed {len(all_segments)} segments (including tables).")
-        # Concise debug preview of ordering and labels
-        try:
-            preview = [
-                {
-                    "id": s["id"],
-                    "label": s.get("label"),
-                    "page": s.get("page"),
-                    "y": (s.get("bbox") or {}).get("y"),
-                    "text_preview": (s.get("text") or "")[:60]
-                }
-                for s in all_segments[:10]
-            ]
-            print("[parse_document] first_10_segments:", json.dumps(preview, ensure_ascii=False))
-        except Exception:
-            pass
+        logger.info(f"NODE[parse_document]: Successfully parsed {len(all_segments)} text segments.")
+        
         return {"parsed_data": parsed_data}
+
     except Exception as e:
-        logger.error(f"NODE[parse_document]: CRITICAL FAILURE: {e}"); traceback.print_exc(); raise
+        logger.error(f"NODE[parse_document]: CRITICAL FAILURE: {e}")
+        traceback.print_exc()
+        raise
+
 
 async def generate_overview_node(state: GraphState) -> Dict[str, Any]:
     """Generates the document overview using Gemini 2.5 Pro."""
@@ -228,7 +322,7 @@ async def generate_overview_node(state: GraphState) -> Dict[str, Any]:
     {{"overview_text": "Your friendly 3-4 sentence overview goes here."}}
     
         """
-    response = await llm_gemini.ainvoke(prompt)
+    response = await llm_gemini_summary.ainvoke(prompt)
     try:
         overview_data = json.loads(response.content.strip().replace("```json", "").replace("```", ""))
         return {"overview_text": overview_data.get("overview_text", "Overview generation failed.")}
@@ -286,7 +380,7 @@ def persist_initial_state_node(state: GraphState) -> Dict[str, Any]:
     return {"final_narration_output": narration_bbox_payload}
 
 async def generate_narration_chunk_node(state: Dict) -> Dict[str, Any]:
-    """Generates narration for a chunk with Gemini-first (within limit) and Grok fallback via OpenRouter."""
+    """Generates narration for a chunk with secondary Gemini-first, then OpenRouter fallback."""
     chunk = state['current_chunk_data']
     context = state['current_context']
     user_input = state['user_input']
@@ -300,6 +394,20 @@ async def generate_narration_chunk_node(state: Dict) -> Dict[str, Any]:
     prompt_text = build_simple_prompt(context, chunk, clean_text_input, user_input) if use_simple else build_detailed_prompt(context, chunk, clean_text_input, user_input)
     print(f"[narration] using_template={'SIMPLE' if use_simple else 'DETAILED'}")
     
+    # First, try secondary Gemini instance if available
+    if llm_gemini_narration:
+        try:
+            logger.info("NODE[narration]: Attempting with secondary Gemini instance...")
+            response = await llm_gemini_narration.ainvoke(prompt_text)
+            content = response.content.strip().replace("```json", "").replace("```", "")
+            narration_result = json.loads(content)
+            logger.info("NODE[narration]: Successfully generated narration with secondary Gemini.")
+            print("narration_result (Gemini):", narration_result)
+            return {"narration_result": narration_result}
+        except Exception as e:
+            logger.warning(f"NODE[narration]: Secondary Gemini failed: {e}. Falling back to OpenRouter...")
+    
+    # Fallback to OpenRouter models
     for model_name, model_info in NARRATION_MODELS_CONFIG.items():
         try:
             logger.info(f"NODE[narration]: Attempting with LLM '{model_name}' via OpenRouter...")
@@ -318,12 +426,12 @@ async def generate_narration_chunk_node(state: Dict) -> Dict[str, Any]:
             content = completion.choices[0].message.content if completion and completion.choices else "{}"
             narration_result = json.loads(content.strip().replace("```json", "").replace("```", ""))
             logger.info(f"NODE[narration]: Successfully generated narration with '{model_name}'.")
-            print("narration_result",narration_result)
+            print("narration_result (OpenRouter):",narration_result)
             return {"narration_result": narration_result}
         except Exception as e:
             logger.warning(f"NODE[narration]: LLM '{model_name}' failed: {e}. Trying next model.")
 
-    raise Exception("All narration models failed.")
+    raise Exception("All narration models failed (both Gemini and OpenRouter).")
 
 # --- 4. Main Service Class ---
 

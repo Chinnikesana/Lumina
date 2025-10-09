@@ -27,7 +27,8 @@ class Settings(BaseSettings):
     CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://localhost:3000"]
         
     # AI/LLM Settings
-    GOOGLE_API_KEY: str = ""
+    GOOGLE_API_KEY: str = ""  # Primary Gemini API key for summaries
+    GOOGLE_API_KEY_NARRATION: str = ""  # Secondary Gemini API key for narration
     OPENROUTER_API_KEY: str = ""  # OPENROUTER_API_KEY
     OPENROUTER_API_KEY2: str = ""  # OPENROUTER_API_KEY2
     
@@ -48,6 +49,7 @@ if settings.ENVIRONMENT == "development":
     print(f"🌐 CORS Origins: {settings.CORS_ORIGINS}")
     print(f"🔐 Supabase Anon Key: {'*' * 20}")
     print(f"🔐 Supabase Service Role Key: {'*' * 20}")   # 👈 print safely
-    print(f"🤖 Google API Key: {'*' * 20 if settings.GOOGLE_API_KEY else 'Not set'}")
+    print(f"🤖 Google API Key (Summary): {'*' * 20 if settings.GOOGLE_API_KEY else 'Not set'}")
+    print(f"🤖 Google API Key (Narration): {'*' * 20 if settings.GOOGLE_API_KEY_NARRATION else 'Not set'}")
     print(f"🤖 OpenRouter API Key: {'*' * 20 if settings.OPENROUTER_API_KEY else 'Not set'}")
     print("✅ All environment variables loaded correctly!")

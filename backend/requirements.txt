@@ -46,3 +46,5 @@ hf_xet
 
 
 pydantic[email]
+torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+

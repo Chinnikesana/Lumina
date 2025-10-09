@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { AnimatedButton } from '../components/ui/AnimatedButton';
 import { Send } from 'lucide-react';
+import ReactMarkdown from "react-markdown";
 
 export interface ChatMessage {
   id: string;
@@ -47,13 +48,20 @@ const QAPanel: React.FC<QAPanelProps> = ({ chatMessages, chatInput, setChatInput
                 className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-xs p-3 rounded-lg ${
-                    message.type === 'user'
+                  className={`max-w-xs p-3 rounded-lg ${message.type === 'user'
                       ? 'bg-blue-500/20 border border-blue-500/30 text-blue-100'
                       : 'bg-purple-500/20 border border-purple-500/30 text-purple-100'
-                  }`}
+                    }`}
                 >
-                  <p className="text-sm">{message.message}</p>
+                  {/* <p className="text-sm">{message.message}</p>
+                   */}
+                  <ReactMarkdown components={{
+                    a: (props) => <a {...props} className="text-blue-400 underline hover:text-blue-300" />,
+                    strong: (props) => <strong {...props} className="text-white" />,
+                  }}>
+                    {message.message}
+                  </ReactMarkdown>
+
                 </div>
               </motion.div>
             ))}
@@ -87,9 +95,9 @@ const QAPanel: React.FC<QAPanelProps> = ({ chatMessages, chatInput, setChatInput
             if (e.key === 'Enter') onSend();
           }}
         />
-        <AnimatedButton 
-          size="sm" 
-          className="px-4" 
+        <AnimatedButton
+          size="sm"
+          className="px-4"
           onClick={onSend}
           disabled={loading || !chatInput.trim()}
         >
@@ -101,3 +109,4 @@ const QAPanel: React.FC<QAPanelProps> = ({ chatMessages, chatInput, setChatInput
 };
 
 export default QAPanel;
+
