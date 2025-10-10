@@ -3,29 +3,29 @@ services:
     name: lumina-backend
     env: python
     buildCommand: pip install -r backend/requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 10000
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: DATABASE_URL
-        value: postgresql+asyncpg://postgres:Kesanagau18@db.iugobqbmzrpuzftgtlpv.supabase.co:5432/postgres
+        sync: false
       - key: SUPABASE_URL
-        value: https://iugobqbmzrpuzftgtlpv.supabase.co
+        sync: false
       - key: ANON_KEY
-        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml1Z29icWJtenJwdXpmdGd0bHB2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg2NTIyNzUsImV4cCI6MjA3NDIyODI3NX0.FeDvmlp-l8EO5F_lNJq8uLgRDSOBHjRlyo3S9u_p34E
+        sync: false
       - key: SERVICE_ROLE_KEY
-        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml1Z29icWJtenJwdXpmdGd0bHB2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1ODY1MjI3NSwiZXhwIjoyMDc0MjI4Mjc1fQ.y6OolMemAFMMJcU9Rij3eQakaX34TdLxKn8erNEArfw
+        sync: false
       - key: OPENROUTER_API_KEY
-        value: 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
+        sync: false
       - key: OPENROUTER_API_KEY2
-        value: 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
+        sync: false
       - key: JWT_SECRET
-        value: uLqhr+E2CU43Jg/Qg/31edNZYmtUkFvIA4COvskatxEFcly8nk+zC1QUF2PBrwuI2RN9XeJ/5tBhXflIHDqpHQ==
+        sync: false
       - key: JWT_ALGORITHM
-        value: HS256
+        sync: false
       - key: JWT_EXPIRE_MINUTES
-        value: "60"
+        sync: false
       - key: ENVIRONMENT
-        value: development
+        sync: false
       - key: GOOGLE_API_KEY
-        value: AIzaSyCAFBNfuzWEA5k8zne_4A3OOKgsDPTXXvU
+        sync: false
       - key: GOOGLE_API_KEY_NARRATION
-        value: AIzaSyB6IErnjva0sRSdMeEIW88zo2cCet42PtI
+        sync: false

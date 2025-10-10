@@ -25676,3 +25676,1307 @@ Traceback (most recent call last):
     traceback.print_exc() # Log the full error but don't crash
     ^^^^^^^^^
 NameError: name 'traceback' is not defined
+2025-10-10 10:04:39,113 - src.routers.chat - ERROR - Error fetching chat history: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+2025-10-10 10:04:39,113 - src.routers.chat - ERROR - Error fetching chat history: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+2025-10-10 10:19:11,116 - main - ERROR - Request failed: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'} - 0.498s
+2025-10-10 10:19:11,116 - main - ERROR - Request failed: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'} - 0.498s
+2025-10-10 10:19:11,121 - main - ERROR - Unhandled exception: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    |     note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    |     raise APIError(dict(json_obj))
+    | postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+2025-10-10 10:19:11,121 - main - ERROR - Unhandled exception: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    |     note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    |     raise APIError(dict(json_obj))
+    | postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+2025-10-10 10:19:27,123 - src.routers.chat - ERROR - Failed to save chat history: {'message': "Could not find the 'doc_id' column of 'chat_sessions' in the schema cache", 'code': 'PGRST204', 'hint': None, 'details': None}
+2025-10-10 10:19:27,123 - src.routers.chat - ERROR - Failed to save chat history: {'message': "Could not find the 'doc_id' column of 'chat_sessions' in the schema cache", 'code': 'PGRST204', 'hint': None, 'details': None}
+2025-10-10 10:19:27,125 - main - ERROR - Request failed: name 'traceback' is not defined - 25.498s
+2025-10-10 10:19:27,125 - main - ERROR - Request failed: name 'traceback' is not defined - 25.498s
+2025-10-10 10:19:27,131 - main - ERROR - Unhandled exception: name 'traceback' is not defined
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\chat.py", line 139, in chat_with_document
+    |     traceback.print_exc() # Log the full error but don't crash
+    |     ^^^^^^^^^
+    | NameError: name 'traceback' is not defined
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\chat.py", line 139, in chat_with_document
+    traceback.print_exc() # Log the full error but don't crash
+    ^^^^^^^^^
+NameError: name 'traceback' is not defined
+2025-10-10 10:19:27,131 - main - ERROR - Unhandled exception: name 'traceback' is not defined
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\chat.py", line 139, in chat_with_document
+    |     traceback.print_exc() # Log the full error but don't crash
+    |     ^^^^^^^^^
+    | NameError: name 'traceback' is not defined
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\chat.py", line 139, in chat_with_document
+    traceback.print_exc() # Log the full error but don't crash
+    ^^^^^^^^^
+NameError: name 'traceback' is not defined
+2025-10-10 10:21:34,169 - src.routers.chat - ERROR - Failed to save chat history: {'message': "Could not find the 'doc_id' column of 'chat_sessions' in the schema cache", 'code': 'PGRST204', 'hint': None, 'details': None}
+2025-10-10 10:21:34,169 - src.routers.chat - ERROR - Failed to save chat history: {'message': "Could not find the 'doc_id' column of 'chat_sessions' in the schema cache", 'code': 'PGRST204', 'hint': None, 'details': None}
+2025-10-10 10:21:34,171 - main - ERROR - Request failed: name 'traceback' is not defined - 12.824s
+2025-10-10 10:21:34,171 - main - ERROR - Request failed: name 'traceback' is not defined - 12.824s
+2025-10-10 10:21:34,172 - main - ERROR - Unhandled exception: name 'traceback' is not defined
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\chat.py", line 139, in chat_with_document
+    |     traceback.print_exc() # Log the full error but don't crash
+    |     ^^^^^^^^^
+    | NameError: name 'traceback' is not defined
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\chat.py", line 139, in chat_with_document
+    traceback.print_exc() # Log the full error but don't crash
+    ^^^^^^^^^
+NameError: name 'traceback' is not defined
+2025-10-10 10:21:34,172 - main - ERROR - Unhandled exception: name 'traceback' is not defined
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\chat.py", line 139, in chat_with_document
+    |     traceback.print_exc() # Log the full error but don't crash
+    |     ^^^^^^^^^
+    | NameError: name 'traceback' is not defined
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\chat.py", line 139, in chat_with_document
+    traceback.print_exc() # Log the full error but don't crash
+    ^^^^^^^^^
+NameError: name 'traceback' is not defined
+2025-10-10 10:51:49,206 - main - ERROR - Request failed: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'} - 0.610s
+2025-10-10 10:51:49,206 - main - ERROR - Request failed: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'} - 0.610s
+2025-10-10 10:51:49,211 - main - ERROR - Unhandled exception: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    |     note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    |     raise APIError(dict(json_obj))
+    | postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+2025-10-10 10:51:49,211 - main - ERROR - Unhandled exception: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    |     note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    |     raise APIError(dict(json_obj))
+    | postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+2025-10-10 10:59:43,930 - main - ERROR - Request failed: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'} - 0.741s
+2025-10-10 10:59:43,930 - main - ERROR - Request failed: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'} - 0.741s
+2025-10-10 10:59:43,934 - main - ERROR - Unhandled exception: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    |     note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    |     raise APIError(dict(json_obj))
+    | postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+2025-10-10 10:59:43,934 - main - ERROR - Unhandled exception: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 781, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    |     note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    |     raise APIError(dict(json_obj))
+    | postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Users\ChinniKesana\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\main.py", line 85, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 123, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 109, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 387, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\fastapi\routing.py", line 288, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\src\routers\notes.py", line 28, in get_note
+    note_resp = supabase_client.table('notes').select('note_id, note_content, last_updated').eq('document_id', doc_id).single().execute()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ChinniKesana\OneDrive - Kodefast\Documents\Lumina\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 126, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+2025-10-10 11:00:12,298 - src.routers.chat - ERROR - Error fetching chat history: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+2025-10-10 11:00:12,298 - src.routers.chat - ERROR - Error fetching chat history: {'message': 'Cannot coerce the result to a single JSON object', 'code': 'PGRST116', 'hint': None, 'details': 'The result contains 0 rows'}
+2025-10-10 11:00:45,466 - src.routers.chat - ERROR - Failed to save chat history: {'message': "Could not find the 'doc_id' column of 'chat_sessions' in the schema cache", 'code': 'PGRST204', 'hint': None, 'details': None}
+2025-10-10 11:00:45,466 - src.routers.chat - ERROR - Failed to save chat history: {'message': "Could not find the 'doc_id' column of 'chat_sessions' in the schema cache", 'code': 'PGRST204', 'hint': None, 'details': None}

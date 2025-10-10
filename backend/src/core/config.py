@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     GOOGLE_API_KEY_NARRATION: str = ""  # Secondary Gemini API key for narration
     OPENROUTER_API_KEY: str = ""  # OPENROUTER_API_KEY
     OPENROUTER_API_KEY2: str = ""  # OPENROUTER_API_KEY2
+    PORT: int 
     
     class Config:
         env_file = ".env"
@@ -48,6 +49,7 @@ if settings.ENVIRONMENT == "development":
     print(f"⏰ JWT Expiry: {settings.JWT_EXPIRE_MINUTES} minutes")
     print(f"🌐 CORS Origins: {settings.CORS_ORIGINS}")
     print(f"🔐 Supabase Anon Key: {'*' * 20}")
+    print(f"port: {settings.PORT}")
     print(f"🔐 Supabase Service Role Key: {'*' * 20}")   # 👈 print safely
     print(f"🤖 Google API Key (Summary): {'*' * 20 if settings.GOOGLE_API_KEY else 'Not set'}")
     print(f"🤖 Google API Key (Narration): {'*' * 20 if settings.GOOGLE_API_KEY_NARRATION else 'Not set'}")

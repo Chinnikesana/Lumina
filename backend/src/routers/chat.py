@@ -1,14 +1,13 @@
-import json
 import asyncio
-from fastapi import APIRouter, HTTPException, Query, Body
-from openai import OpenAI
-from typing import List, Dict
 import uuid
-
+import traceback
+from typing import Dict, List
+from fastapi import APIRouter, HTTPException, Query, Body
+from sentence_transformers import SentenceTransformer
+from openai import OpenAI
 from ..core.supabase_client import supabase_client
 from ..core.logger import get_logger
 from ..core.config import settings
-
 router = APIRouter()
 logger = get_logger(__name__)
 
@@ -16,7 +15,10 @@ logger = get_logger(__name__)
 openrouter_client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=settings.OPENROUTER_API_KEY)
 openrouter_headers = {"HTTP-Referer": "https://lumina.ai", "X-Title": "Lumina AI Narrator"}
 FALLBACK_MODELS = [
-    {"name": "chimera", "model": "tngtech/deepseek-r1t2-chimera:free"},
+   
+    {"name": "deepseek", "model": "deepseek/deepseek-chat-v3-0324:free"},
+    {"name": "meta-llama", "model": "meta-llama/llama-3.3-70b-instruct:free"},
+   
 ]
 
 # --- KEY PERFORMANCE FIX: Lazy Loading for Embedding Model ---
@@ -59,156 +61,6 @@ async def get_chat_history(document_id: uuid.UUID, user_id: uuid.UUID = Query(..
         logger.error(f"Error fetching chat history: {e}")
         raise HTTPException(status_code=500, detail="Failed to fetch chat history")
 
-# @router.post("/{doc_id}/chat")
-# async def chat_with_document(
-#     doc_id: str, 
-#     user_id: str = Query(...), 
-#     request_body: Dict = Body(...)
-# # ):
-
-#     """Handles a user's question, incorporating chat history, and saves the new interaction."""
-#     query = request_body.get("query")
-#     if not query:
-#         raise HTTPException(status_code=400, detail="Query cannot be empty.")
-
-#     # 1. Authenticate user access
-#     doc_resp = supabase_client.table('documents').select('document_id').eq('document_id', doc_id).eq('user_id', user_id).single().execute()
-#     if not doc_resp.data:
-#         raise HTTPException(status_code=404, detail="Document not found or access denied.")
-#     print("Authtenication done!.....................")
-#     # 2. Fetch existing chat history (if any)
-#     # --- KEY FIX: Remove .single() to gracefully handle no existing session ---
-#     session_resp = supabase_client.table('chat_sessions').select('session_id, chat_history').eq('document_id', doc_id).eq('user_id', user_id).execute()
-    
-#     existing_history = []
-#     session_id = None
-#     if session_resp.data:
-#         session_data = session_resp.data[0]
-#         existing_history = session_data.get("chat_history", [])
-#         session_id = session_data.get("session_id")
-
-#     # 3. Perform Vector Search using embeddings
-#     from sentence_transformers import SentenceTransformer
-#     embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
-    
-#     logger.info(f"Starting vector search for doc_id: {doc_id}, query: '{query[:100]}...'")
-    
-#     # Check if document chunks exist
-#     chunks_check = supabase_client.table('document_chunks').select('chunk_id, content').eq('document_id', str(doc_id)).limit(3).execute()
-#     logger.info(f"Document chunks found: {len(chunks_check.data) if chunks_check.data else 0}")
-#     if chunks_check.data:
-#         logger.info(f"Sample chunk content: {chunks_check.data[0].get('content', '')[:200]}...")
-    
-#     query_embedding = embedding_model.encode(query).tolist()
-#     logger.info(f"Query embedding generated, dimension: {len(query_embedding)}")
-    
-#     try:
-#         search_results = supabase_client.rpc('match_document_chunks', {
-#             'query_embedding': query_embedding, 
-#             'p_doc_id': str(doc_id), 
-#             'match_threshold': 0.10, 
-#             'match_count': 5
-#         }).execute().data
-        
-#         logger.info(f"Vector search completed. Results found: {len(search_results) if search_results else 0}")
-#         if search_results:
-#             for i, result in enumerate(search_results[:2]):  # Log first 2 results
-#                 similarity = result.get('similarity', 0)
-#                 content_preview = result.get('content', '')[:150]
-#                 logger.info(f"Result {i+1}: similarity={similarity:.3f}, content='{content_preview}...'")
-        
-#     except Exception as e:
-#         logger.error(f"Vector search failed: {e}")
-#         logger.error(f"Search params: doc_id={doc_id}, threshold=0.70, count=5")
-#         search_results = []
-#     print("Vector search done!.....................", search_results)
-    
-#     if not search_results:
-#         # No relevant chunks found - provide fallback answer
-#         fallback_answer = "I couldn't find any information in the document related to your question. Please try rephrasing or ask about a different topic."
-#         new_history = existing_history + [
-#             {"role": "user", "content": query},
-#             {"role": "ai", "content": fallback_answer}
-#         ]
-        
-#         # Save the interaction
-#         try:
-#             supabase_client.table('chat_sessions').upsert({
-#                 "document_id": str(doc_id),
-#                 "user_id": str(user_id),
-#                 "chat_history": new_history,
-#                 "session_id":session_id
-#             }, on_conflict="document_id,user_id").execute()
-#         except Exception as e:
-#             logger.error(f"Failed to save chat history: {e}")
-        
-#         return {"chat_session": new_history, "current_answer": fallback_answer}
-
-#     # 4. Build context and generate response
-#     context_text = "\n---\n".join([item['content'] for item in search_results])
-#     history_text = "\n".join([f"{msg['role']}: {msg['content']}" for msg in existing_history])
-
-#     # 5. Construct the Intelligent Prompt
-#     prompt = (
-#         "You are a helpful and precise AI assistant. Your task is to answer the user's 'Current Question' based *only* on the 'Retrieved Document Context'.\n"
-#         "Use the 'Chat History' to understand the conversational context (e.g., if the user asks 'why?'), but do not use it as a source for your answer. If the history is not relevant, ignore it.\n"
-#         "**Your answer must be based exclusively on the facts within the 'Retrieved Document Context'. Do not make up information.**\n\n"
-#         f"---BEGIN CHAT HISTORY---\n{history_text or 'No history yet.'}\n---END CHAT HISTORY---\n\n"
-#         f"---BEGIN RETRIEVED DOCUMENT CONTEXT---\n{context_text}\n---END RETRIEVED DOCUMENT CONTEXT---\n\n"
-#         f"**Current Question:** {query}\n\n"
-#         "**Answer:**"
-#     )
-
-#     # 6. Generate Answer with Fallback Logic
-#     answer = None
-#     for model_info in FALLBACK_MODELS:
-#         try:
-#             def _call_openrouter():
-#                 return openrouter_client.chat.completions.create(
-#                     extra_headers=openrouter_headers, model=model_info['model'],
-#                     messages=[{"role": "user", "content": prompt}]
-#                 )
-#             completion = await asyncio.to_thread(_call_openrouter)
-#             answer = completion.choices[0].message.content
-#             if answer: 
-#                 break
-#         except Exception as e:
-#             logger.warning(f"Chat generation with {model_info['model']} failed: {e}")
-    
-#     if not answer:
-#         raise HTTPException(status_code=500, detail="All AI models failed to generate a response.")
-
-#     # 7. Save new Q&A to history and update database
-#     new_history = existing_history + [
-#         {"role": "user", "content": query},
-#         {"role": "ai", "content": answer}
-#     ]
-    
-#     logger.info(f"Generated answer length: {len(answer)} chars")
-    
-#     # Use upsert to handle both insert and update
-#     try:
-#         supabase_client.table('chat_sessions').upsert({
-#             "document_id": str(doc_id),
-#             "user_id": str(user_id),
-#             "chat_history": new_history,
-#             "session_id":session_id
-#         }, on_conflict="document_id,user_id").execute()
-#         logger.info(f"Chat history saved for doc {doc_id}, user {user_id}")
-#     except Exception as e:
-#         logger.error(f"Failed to save chat history: {e}")
-#         # Continue anyway - user still gets the answer
-
-#     # 8. Return the full response object
-#     return {
-#         "session_id":session_id
-#         "chat_session": new_history,
-#         "current_answer": answer
-#     }
-
-
-
-
 @router.post("/{doc_id}/chat")
 async def chat_with_document(doc_id: str, user_id: str = Query(...), request_body: Dict = Body(...)):
     query = request_body.get("query")
@@ -240,11 +92,12 @@ async def chat_with_document(doc_id: str, user_id: str = Query(...), request_bod
         context_text = "\n---\n".join([item['content'] for item in search_results])
         history_text = "\n".join([f"{msg['role']}: {msg['content']}" for msg in existing_history])
         prompt = (
-        "You are a helpful and precise AI assistant. Your task is to answer the user's 'Current Question' based *only* on the 'Retrieved Document Context'.\n"
+        "You are a helpful and precise AI assistant. Your task is to generate a short and simple answer for the user's 'Current Question' based *only* on the 'Retrieved Document Context'.\n"
         "Use the 'Chat History' to understand the conversational context (e.g., if the user asks 'why?'), but do not use it as a source for your answer. If the history is not relevant, ignore it.\n"
         "**Your answer must be based exclusively on the facts within the 'Retrieved Document Context'. Do not make up information.**\n\n"
         f"---BEGIN CHAT HISTORY---\n{history_text or 'No history yet.'}\n---END CHAT HISTORY---\n\n"
         f"---BEGIN RETRIEVED DOCUMENT CONTEXT---\n{context_text}\n---END RETRIEVED DOCUMENT CONTEXT---\n\n"
+        "generate answer in markdown format.\n"
         f"**Current Question:** {query}\n\n"
         "**Answer:**"
     )

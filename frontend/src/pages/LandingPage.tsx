@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import {  BookOpen, Volume2 } from 'lucide-react';
+
 import { 
   Brain, 
   FileText, 
@@ -65,7 +67,7 @@ export const LandingPage: React.FC = () => {
       </motion.nav>
 
       {/* Hero Section */}
-      <section className="relative z-10 pt-20 pb-32 px-6">
+      <section className="relative z-10 pt-20 pb-10 px-6">
         <div className="max-w-6xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -93,6 +95,68 @@ export const LandingPage: React.FC = () => {
             </p>
           </motion.div>
 
+
+            {/* AI Assistant Animation */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className="flex items-center justify-center gap-8 mb-12"
+        >
+          {/* Floating Zap Icon */}
+          <motion.div
+            animate={{ 
+              rotate: [0, 360],
+              scale: [1, 1.1, 1]
+            }}
+            transition={{ 
+              rotate: { duration: 8, repeat: Infinity, ease: "linear" },
+              scale: { duration: 2, repeat: Infinity }
+            }}
+            className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg shadow-yellow-500/25"
+          >
+            <Zap className="w-8 h-8 text-white" />
+          </motion.div>
+
+          {/* Voice Waves Animation */}
+          <div className="flex items-end gap-1">
+            {[...Array(5)].map((_, i) => (
+              <motion.div
+                key={i}
+                animate={{
+                  height: [20, 40, 20],
+                  backgroundColor: ['#8B5CF6', '#3B82F6', '#8B5CF6']
+                }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  delay: i * 0.1,
+                  ease: "easeInOut"
+                }}
+                className="w-2 bg-purple-500 rounded-full"
+              />
+            ))}
+            <Volume2 className="w-6 h-6 text-purple-400 ml-2" />
+          </div>
+
+          {/* Floating Document */}
+          <motion.div
+            animate={{ 
+              y: [0, -10, 0],
+              rotateY: [0, 5, 0]
+            }}
+            transition={{ 
+              duration: 3, 
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/25"
+          >
+            <BookOpen className="w-8 h-8 text-white" />
+          </motion.div>
+        </motion.div>
+
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -108,17 +172,17 @@ export const LandingPage: React.FC = () => {
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </AnimatedButton>
             
-            <AnimatedButton
+            {/* <AnimatedButton
               variant="outline"
               size="lg"
               className="flex items-center space-x-2"
             >
               <Play className="w-5 h-5" />
               Watch Demo
-            </AnimatedButton>
+            </AnimatedButton> */}
           </motion.div>
 
-          {/* Demo Preview */}
+          {/* Demo Preview
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -134,14 +198,15 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
             <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/20 to-purple-600/20 rounded-2xl blur-2xl -z-10" />
-          </motion.div>
+          </motion.div> */}
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="relative z-10 py-24 px-6">
+      <section className="relative z-10 py-24 px-1">
         <div className="max-w-6xl mx-auto">
           <motion.div
+
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -165,8 +230,8 @@ export const LandingPage: React.FC = () => {
             />
             <FeatureCard
               icon={FileText}
-              title="Diagram Explainer"
-              description="Interactive visual breakdown of charts, diagrams, and complex imagery with guided explanations."
+              title="Doucment summary"
+              description="Auto-generated summaries of documents to help you understand the content better."
               delay={0.2}
             />
             <FeatureCard
@@ -199,7 +264,7 @@ export const LandingPage: React.FC = () => {
               Ready to Transform Your Learning?
             </h2>
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-              Join thousands of learners who are already using Lumina to master complex documents with AI-powered guidance.
+              Lumina is a fast learning platform that helps you to learn any document with AI-powered features.
             </p>
             <AnimatedButton
               size="lg"

@@ -8,9 +8,12 @@ import {
   SkipForward, 
   MessageSquare, 
   FileText,
- 
   StickyNote,
   BookOpen,
+  Volume2,
+  Maximize,
+  Minimize,
+  GripVertical,
  
 } from 'lucide-react';
 import { AnimatedButton } from '../components/ui/AnimatedButton';
@@ -67,6 +70,15 @@ export const PlaybackPage: React.FC = () => {
   // Notes state
   const [notesSaving, setNotesSaving] = useState(false);
   const [notesLoaded, setNotesLoaded] = useState(false);
+
+  // --- VOICE SELECTION STATE ---
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [selectedVoice, setSelectedVoice] = useState<SpeechSynthesisVoice | null>(null);
+
+  // --- UI STATE ---
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [sidebarWidth, setSidebarWidth] = useState(400);
+  const [isResizing, setIsResizing] = useState(false);
 
   // Knowledge test state
   const [testLoading, setTestLoading] = useState(false);
@@ -216,35 +228,21 @@ export const PlaybackPage: React.FC = () => {
                 scroll_to_id: seg.scroll_to_id || null
               }));
 
-              // Update bbox index using highlight_ids + highlight_bboxes (entries may be full segment with bbox property)
-              for (const seg of newNarrationSegments) {
-                const ids = seg.highlight_ids || [];
-                const boxes: any[] = seg.highlight_bboxes || [];
-                if (ids.length && boxes.length) {
-                  setCurrentBBoxIndex((prev) => {
-                    const next = { ...prev } as Record<string, Coordinate>;
-                    for (let i = 0; i < Math.min(ids.length, boxes.length); i++) {
-                      const bid = ids[i];
-                      const raw = boxes[i];
-                      const bbx = (raw && (raw.bbox || raw)) || null;
-                      if (bid && bbx) {
-                        next[bid] = {
-                          x: bbx.x,
-                          y: bbx.y,
-                          width: bbx.width,
-                          height: bbx.height,
-                          page: bbx.page_no || 1
-                        } as Coordinate;
-                      }
-                    }
-                    return next;
-                  });
-                }
-              }
-
-              // Add to state and queue for playback
+              // Update state with new segments
               setNarrationSegments(prev => [...prev, ...newNarrationSegments]);
-              newNarrationSegments.forEach(seg => bufferItem(seg));
+
+              // Buffer each segment for TTS
+              newNarrationSegments.forEach(bufferItem);
+
+              // --- AUTO-NARRATION: If play button is active, automatically start narration ---
+              if (isPlaying && !speakingRef.current && ttsQueueRef.current.length === 0) {
+                // Small delay to ensure segments are properly buffered
+                setTimeout(() => {
+                  if (isPlaying && !speakingRef.current) {
+                    speakNext();
+                  }
+                }, 100);
+              }
             }
           }
         },
@@ -271,10 +269,23 @@ export const PlaybackPage: React.FC = () => {
     if (resource_url) setLoading(false);
   }, [resource_url]);
 
-  // Auto-scroll active transcript item into view whenever the speaking ID changes
+  // --- TELEPROMPTER AUTO-SCROLL: Enhanced smooth scrolling ---
   useEffect(() => {
     if (activeTranscriptRef.current) {
-      activeTranscriptRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Enhanced teleprompter-style scrolling that keeps the active transcript perfectly centered
+      activeTranscriptRef.current.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center',
+        inline: 'nearest' 
+      });
+      
+      // Add a subtle highlight animation for better visual feedback
+      activeTranscriptRef.current.style.transform = 'scale(1.02)';
+      setTimeout(() => {
+        if (activeTranscriptRef.current) {
+          activeTranscriptRef.current.style.transform = 'scale(1)';
+        }
+      }, 200);
     }
   }, [currentSpeakingId]);
 
@@ -298,13 +309,19 @@ export const PlaybackPage: React.FC = () => {
     setActiveHighlightIDs(nextItem.highlight_ids || []);
     // 2) Start speech
     const utter = new SpeechSynthesisUtterance(nextItem.transcript_text);
+    
+    // --- VOICE SELECTION: Apply selected voice ---
+    if (selectedVoice) {
+      utter.voice = selectedVoice;
+    }
+    
     utter.onend = () => {
       speakingRef.current = false;
       setCurrentSpeakingId("");
       speakNext();
     };
     window.speechSynthesis.speak(utter);
-  }, [currentBBoxIndex]);
+  }, [currentBBoxIndex]); // Removed selectedVoice from deps to prevent restart on voice change
   const enqueueTTS = (segment: NarrationSegment) => {
     if (!segment || !segment.transcript_text) return;
     ttsQueueRef.current.push(segment);
@@ -367,6 +384,61 @@ export const PlaybackPage: React.FC = () => {
         .finally(() => setSummaryLoading(false));
     }
   }, [activeTab, doc_id, summaryDataState, summaryLoading]);
+
+  // --- VOICE SELECTION: Load available voices ---
+  useEffect(() => {
+    const loadVoices = () => {
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        setAvailableVoices(voices);
+        // Set default voice (prefer English voices)
+        const defaultVoice = voices.find(v => v.lang.startsWith('en')) || voices[0];
+        setSelectedVoice(defaultVoice);
+      }
+    };
+
+    // Load voices immediately if available
+    loadVoices();
+
+    // Also listen for the voiceschanged event (voices load asynchronously)
+    window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+
+    return () => {
+      window.speechSynthesis.removeEventListener('voiceschanged', loadVoices);
+    };
+  }, []);
+
+  // --- RESIZABLE SIDEBAR: Handle mouse move and mouse up ---
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isResizing) return;
+      const newWidth = window.innerWidth - e.clientX;
+      if (newWidth >= 300 && newWidth <= 600) {
+        setSidebarWidth(newWidth);
+      }
+    };
+
+    const handleMouseUp = () => {
+      setIsResizing(false);
+    };
+
+    if (isResizing) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = 'col-resize';
+      document.body.style.userSelect = 'none';
+    } else {
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    }
+
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    };
+  }, [isResizing]);
 
   // When QA tab is opened, fetch chat history once
   useEffect(() => {
@@ -605,6 +677,29 @@ export const PlaybackPage: React.FC = () => {
         </div>
         
         <div className="flex items-center space-x-3">
+          {/* --- VOICE SELECTION IN NAVBAR --- */}
+          {availableVoices.length > 0 && (
+            <div className="flex items-center space-x-2">
+              <Volume2 className="w-4 h-4 text-purple-400" />
+              <select
+                value={selectedVoice?.name || ''}
+                onChange={(e) => {
+                  const voice = availableVoices.find(v => v.name === e.target.value);
+                  setSelectedVoice(voice || null);
+                }}
+                className="bg-gray-800/70 border border-purple-500/30 rounded-lg px-3 py-1.5 text-sm text-gray-200 hover:border-purple-400/50 focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all duration-200 max-w-[180px] backdrop-blur-sm"
+                title="Select Voice"
+              >
+                <option value="" className="bg-gray-800 text-gray-200">Default Voice</option>
+                {availableVoices.map((voice) => (
+                  <option key={voice.name} value={voice.name} className="bg-gray-800 text-gray-200">
+                    {voice.name} ({voice.lang})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           <AnimatedButton
             variant="outline"
             size="sm"
@@ -639,7 +734,7 @@ export const PlaybackPage: React.FC = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex overflow-hidden">
         {/* Document Viewer */}
-        <div className="flex-1 p-2">
+        <div className={`${isFullscreen ? 'w-full' : 'flex-1'} p-2 relative`}>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -671,10 +766,58 @@ export const PlaybackPage: React.FC = () => {
             </div>
           
           </motion.div>
+          
+          {/* Floating Play Button - Bottom Left */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.5 }}
+            className="absolute bottom-6 left-6 z-10"
+          >
+            <AnimatedButton
+              variant="primary"
+              onClick={handlePlayPause}
+              className="w-16 h-16 rounded-full flex items-center justify-center shadow-2xl shadow-purple-500/50 hover:scale-110 transition-transform"
+            >
+              {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
+            </AnimatedButton>
+          </motion.div>
+
+          {/* Fullscreen Toggle Button - Top Right of PDF */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="absolute top-6 right-6 z-10"
+          >
+            <AnimatedButton
+              variant="outline"
+              size="sm"
+              onClick={() => setIsFullscreen(!isFullscreen)}
+              className="bg-white/90 backdrop-blur-sm hover:bg-white"
+            >
+              {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
+            </AnimatedButton>
+          </motion.div>
         </div>
 
-        {/* Right Sidebar with Tabs */}
-        <div className="w-96 border-l border-purple-500/30 bg-gray-900/60 backdrop-blur-xl flex flex-col">
+        {/* Right Sidebar with Tabs - Resizable */}
+        {!isFullscreen && (
+        <div 
+          style={{ width: `${sidebarWidth}px` }}
+          className="relative border-l border-purple-500/30 bg-gray-900/60 backdrop-blur-xl flex flex-col min-w-[300px] max-w-[600px]"
+        >
+          {/* Resize Handle */}
+          <div
+            className="absolute left-0 top-0 bottom-0 w-1 cursor-col-resize hover:bg-purple-500/50 transition-colors z-20 group"
+            onMouseDown={(e) => {
+              setIsResizing(true);
+              e.preventDefault();
+            }}
+          >
+            <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <GripVertical className="w-4 h-4 text-purple-400" />
+            </div>
+          </div>
           {/* Tab Headers */}
           <div className="flex border-b border-purple-500/30">
             {tabs.map((tab) => (
@@ -716,12 +859,17 @@ export const PlaybackPage: React.FC = () => {
                         <motion.div
                           key={seg.id}
                           ref={isActive ? activeTranscriptRef : null}
-                          className={`p-3 rounded-lg transition-all duration-300 ${
+                          className={`p-3 rounded-lg transition-all duration-500 ease-in-out transform ${
                             isActive
-                              ? 'bg-blue-500/20 border border-blue-500/30 shadow-lg shadow-blue-500/20'
-                              : 'bg-gray-800/30'
+                              ? 'bg-blue-500/20 border border-blue-500/30 shadow-lg shadow-blue-500/20 scale-105'
+                              : 'bg-gray-800/30 border border-gray-700/50 hover:bg-gray-700/40 scale-100'
                           }`}
+                          style={{
+                            scrollMarginTop: '50vh', // Ensures perfect centering during scroll
+                            scrollMarginBottom: '50vh'
+                          }}
                           animate={isActive ? { scale: 1.02 } : { scale: 1 }}
+                          transition={{ duration: 0.5, ease: 'easeInOut' }}
                         >
                           <p className={`text-sm mt-1 ${
                             isActive ? 'text-white font-medium' : 'text-gray-300'
@@ -788,6 +936,7 @@ export const PlaybackPage: React.FC = () => {
             </AnimatePresence>
           </div>
         </div>
+        )}
 
         {/* Notice Editor Sidebar */}
         <AnimatePresence>
@@ -803,32 +952,6 @@ export const PlaybackPage: React.FC = () => {
         </AnimatePresence>
       </div>
 
-      {/* Compact Controls: only Play/Pause and 5s Skip, left-aligned */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        className="bg-gray-900/80 backdrop-blur-xl border-t border-purple-500/30 px-2 py-1 "
-      >
-        <div className="flex items-center max-w-6xl mx-auto">
-          <div className="flex items-center space-x-3">
-            <AnimatedButton
-              variant="primary"
-              onClick={handlePlayPause}
-              className="w-10 h-10 rounded-full flex items-center justify-center"
-            >
-              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
-            </AnimatedButton>
-            <AnimatedButton
-              variant="outline"
-              size="sm"
-              onClick={handleSkip}
-            >
-              <SkipForward className="w-4 h-4" />
-            </AnimatedButton>
-          </div>
-        </div>
-      </motion.div>
 
       <style>{`
         .custom-scrollbar::-webkit-scrollbar {

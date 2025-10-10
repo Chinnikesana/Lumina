@@ -66,7 +66,7 @@ app = FastAPI(
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:5174"],  # Add your frontend URLs
+    allow_origins=["http://localhost:5173", "http://localhost:5174", "https://lumina-frontend-r0zw.onrender.com"],  # Add your frontend URLs
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -151,7 +151,7 @@ def is_port_in_use(port: int) -> bool:
 if __name__ == "__main__":
     try:
         import uvicorn
-        PORT = 8000
+        PORT = settings.PORT
 
         # ✅ Check first before running
         if is_port_in_use(PORT):
