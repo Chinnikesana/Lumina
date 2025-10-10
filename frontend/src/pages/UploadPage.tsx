@@ -121,7 +121,7 @@ export const UploadPage: React.FC = () => {
               >
                 <Sparkles className="w-6 h-6 text-white" />
               </motion.div>
-              <h1 className="text-4xl md:text-5xl font-bold text-white">
+              <h1 className="text-4xl md:text-4xl font-bold text-white">
                 Start New Session
               </h1>
             </div>
@@ -201,7 +201,7 @@ export const UploadPage: React.FC = () => {
             )}
 
             {/* Extra Input */}
-            {selectedFile && (
+            {/* {selectedFile && (
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -223,7 +223,7 @@ export const UploadPage: React.FC = () => {
                   />
                 </GlassCard>
               </motion.div>
-            )}
+            )} */}
 
             {/* Start Button */}
             {selectedFile && (

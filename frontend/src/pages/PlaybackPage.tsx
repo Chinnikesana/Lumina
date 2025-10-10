@@ -755,7 +755,7 @@ export const PlaybackPage: React.FC = () => {
                     <h2 className="text-2xl font-bold text-gray-800 mb-4">
                       {location?.state?.filename || 'Document'}
                     </h2>
-                    <p className="text-gray-600 max-w-md">Waiting for document URL...</p>
+                    <p className="text-black-800 max-w-md">Waiting for document URL...</p>
                   </div>
                 </div>
               )}

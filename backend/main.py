@@ -151,7 +151,9 @@ def is_port_in_use(port: int) -> bool:
 if __name__ == "__main__":
     try:
         import uvicorn
-        PORT = settings.PORT
+        import os
+        PORT = int(os.getenv("PORT", 8000))
+
 
         # ✅ Check first before running
         if is_port_in_use(PORT):

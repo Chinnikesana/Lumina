@@ -29,3 +29,5 @@ services:
         sync: false
       - key: GOOGLE_API_KEY_NARRATION
         sync: false
+      - key: PORT
+        sync: false
