@@ -6,7 +6,7 @@ import json
 import traceback
 from typing import Dict, List, Any, Optional, AsyncGenerator, TypedDict
 
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain.prompts import ChatPromptTemplate
 from openai import OpenAI
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -34,57 +34,77 @@ except Exception as e:
 YOUR_SITE_URL = "https://lumina.ai"  # Placeholder
 YOUR_SITE_NAME = "Lumina AI Narrator"  # Placeholder
 
-def build_simple_prompt(context: Optional[str], chunk: Dict[str, Any], clean_text_input: str, user_input: Optional[str]) -> str:
-    return (
-        "You are an efficient and clear guide. Your goal is to provide a **brief, high-level summary** of a document section. "
-        "Your response MUST be a single, valid JSON object.\n\n"
-        f"**Previous Context:** We just covered: '{context or 'the beginning of the document.'}'\n\n"
-        f"**Current Section to Explain:** '{chunk['section_title']}'\n"
-        f"**Content of this section:**\n---\n{clean_text_input}\n---\n\n"
-        f"**User's Custom Instructions:** {user_input or 'Provide a simple summary.'}\n\n"
-        "--- YOUR TEACHING PLAN (SIMPLE) ---\n"
-        "1.  **Summarize, Don't Elaborate:** Create one, maximum two, narration segments that summarize the entire content chunk.\n"
-        "2.  **Handle Content Briefly:** For tables/formulas, mention topic briefly; for text, give a one-sentence main point.\n"
-        "3.  **Broad Highlighting:** In `highlight_ids`, include all segment IDs from the content summarized.\n"
-        "4.  **Provide a Simple Context Summary:** Add `context_summary_for_next_chunk`.\n\n"
-        "--- REQUIRED JSON OUTPUT FORMAT ---\n"
-        "{{\n"
-        "  \"narration_segments\": [\n"
-        "    {\"transcript_text\": \"This section provides a high-level summary of...\", \"highlight_ids\": [\"seg_1\", \"seg_2\"]}\n"
-        "  ],\n"
-        "  \"context_summary_for_next_chunk\": \"We just summarized the section.\"\n"
-        "}}"
-    )
+# --- REFINED PROMPT SYSTEM: Base system message for consistency ---
+SYSTEM_MESSAGE_BASE = (
+    "You are an expert educator and a friendly guide, explaining document content to learners. "
+    "Your goal is to provide clear, engaging, and natural narrations. "
+    "Your response MUST be a single, valid JSON object. "
+    "CRITICAL: Ensure `transcript_text` is plain, natural-sounding English, completely free of markdown formatting, "
+    "special symbols (*, #, -, `, etc.), bullet points, or conversational fillers that don't add value. "
+    "Speak directly to the learner in a warm, teacher-like manner. Do NOT include segment IDs in your narration."
+)
 
-def build_detailed_prompt(context: Optional[str], chunk: Dict[str, Any], clean_text_input: str, user_input: Optional[str]) -> str:
-    return (
-        "You are an expert and friendly tutor. Explain the section clearly and engagingly. "
-        "Your response MUST be a single, valid JSON object.\n\n"
-        f"**Previous Context:** We just finished discussing: '{context or 'the beginning of the document.'}'\n\n"
-        f"**Current Section to Explain:** '{chunk['section_title']}'\n"
-        f"**Content of this section:**\n---\n{clean_text_input}\n---\n\n"
-        f"**User's Custom Instructions:** {user_input or 'Explain clearly and in detail.'}\n\n"
-        "--- YOUR TEACHING PLAN (DETAILED) ---\n"
-    "1.  **Start with a Transition:** Begin with a friendly, conversational sentence that connects to the 'Previous Context' to ensure a smooth flow.\n"
-    "2.  **Explain, Don't Just Read:** Teach the *meaning*, *purpose*, and *importance* of the information. Do not simply repeat the text verbatim.\n"
-    "3.  **Handle Content Types Intelligently:**\n"
-    "    -   **For Tables:** Announce that you are looking at a table. Summarize its main findings or trends. Do NOT read every cell.\n"
-    "    -   **For Formulas or Code:** Explain what the formula *does* or what the code *achieves* in simple terms.\n"
-    "    -   **For Important Concepts:** Provide a more detailed, multi-sentence explanation. Break it down into smaller parts.\n"
-    "    -   **For Simple Lists/Text:** Briefly summarize these to keep the lesson moving.\n"
-    "4.  **Use Intelligent Highlighting:** For each `narration_segment`, be very selective with `highlight_ids`:\n"
-    "    -   When explaining a *specific* point, include only its ID.\n"
-    "    -   When summarizing multiple related points, include all their IDs.\n"
-    "    -   For general introductions and transitions, use an empty list `[]`.\n"
-    "5.  **Summarize for Continuity:** Conclude with a `context_summary_for_next_chunk` that briefly states what you just covered.\n\n"
-        "--- REQUIRED JSON OUTPUT FORMAT ---\n"
-        "{{\n"
-        "  \"narration_segments\": [\n"
-        "    {\"transcript_text\": \"...\", \"highlight_ids\": [\"...\"]}\n"
-        "  ],\n"
-        "  \"context_summary_for_next_chunk\": \"...\"\n"
-        "}}"
-    )
+def build_simple_prompt(context: Optional[str], chunk: Dict[str, Any], clean_text_input: str, user_input: Optional[str]) -> ChatPromptTemplate:
+    """Build a simple/concise narration prompt using ChatPromptTemplate for better structure."""
+    prompt_template = ChatPromptTemplate.from_messages([
+        SystemMessage(content=SYSTEM_MESSAGE_BASE),
+        HumanMessage(content=(
+            f"**Learning Goal:** Provide a **brief, high-level summary** of the current document section.\n\n"
+            f"**Previous Learning Context:** We just covered: '{context or 'the beginning of the document.'}'\n\n"
+            f"**Current Section Title:** '{chunk['section_title']}'\n"
+            f"**Content to Summarize (for reference only, do NOT read verbatim or include IDs in narration):**\n---\n{clean_text_input}\n---\n\n"
+            f"**User's Custom Instructions:** {user_input or 'Provide a simple, high-level summary.'}\n\n"
+            "--- NARRATION PLAN (SIMPLE SUMMARY) ---\n"
+            "1.  **Summarize Efficiently:** Create one, or at most two, narration segments that give a high-level overview of the entire content chunk.\n"
+            "2.  **Focus on Main Idea:** For text, identify the core point. For tables/formulas, briefly state what they represent or their key takeaway without detailing every element.\n"
+            "3.  **Broad Highlighting:** In `highlight_ids`, include all segment IDs from the content you are summarizing to show the entire chunk visually.\n"
+            "4.  **Smooth Transition:** The `context_summary_for_next_chunk` should be a concise recap of what was just explained, setting up for the next section.\n\n"
+            "--- REQUIRED JSON OUTPUT FORMAT ---\n"
+            "{{\n"
+            "  \"narration_segments\": [\n"
+            "    {{\"transcript_text\": \"This section outlines the key principles of...\", \"highlight_ids\": [\"seg_1\", \"seg_2\", \"seg_3\"]}}\n"
+            "  ],\n"
+            "  \"context_summary_for_next_chunk\": \"We just summarized the main aspects of this topic.\"\n"
+            "}}"
+        ))
+    ])
+    return prompt_template
+
+def build_detailed_prompt(context: Optional[str], chunk: Dict[str, Any], clean_text_input: str, user_input: Optional[str]) -> ChatPromptTemplate:
+    """Build a detailed/comprehensive narration prompt using ChatPromptTemplate for better structure."""
+    prompt_template = ChatPromptTemplate.from_messages([
+        SystemMessage(content=SYSTEM_MESSAGE_BASE),
+        HumanMessage(content=(
+            f"**Learning Goal:** Explain the current document section clearly, engagingly, and in detail, as a friendly tutor would.\n\n"
+            f"**Previous Learning Context:** We just finished discussing: '{context or 'the beginning of the document.'}'\n\n"
+            f"**Current Section Title:** '{chunk['section_title']}'\n"
+            f"**Content to Explain (for reference only, do NOT read verbatim or include IDs in narration):**\n---\n{clean_text_input}\n---\n\n"
+            f"**User's Custom Instructions:** {user_input or 'Explain clearly and in detail.'}\n\n"
+            "--- NARRATION PLAN (DETAILED EXPLANATION) ---\n"
+            "1.  **Smooth Start:** Begin with a friendly, conversational sentence that connects to the 'Previous Learning Context' to ensure a smooth flow.\n"
+            "2.  **Teach and Explain:** Go beyond summarizing. Teach the *meaning*, *purpose*, and *importance* of the information. Break down complex ideas into smaller, easy-to-understand parts. Use analogies if helpful.\n"
+            "3.  **Intelligent Content Handling:**\n"
+            "    -   **For Tables:** Introduce the table, summarize its main findings, trends, or the conclusion it supports. Do NOT read every cell or row.\n"
+            "    -   **For Formulas or Code:** Explain what the formula *calculates* or what the code *achieves* in simple terms, focusing on its significance rather than the syntax.\n"
+            "    -   **For Important Concepts/Headings:** Provide a more detailed, multi-sentence explanation. Create multiple `narration_segments` for these if needed.\n"
+            "    -   **For Simple Lists/Text:** Briefly summarize these, integrating them into the larger explanation.\n"
+            "4.  **Precise Highlighting:** For each `narration_segment`, be very selective with `highlight_ids`:\n"
+            "    -   When explaining a *specific* point or sentence, include only its `ID`.\n"
+            "    -   When summarizing multiple *related* points or a paragraph, include all relevant `ID`s.\n"
+            "    -   For general introductions, transitions, or conclusions that don't directly map to a specific text segment, use an empty list `[]` for `highlight_ids`.\n"
+            "5.  **Summarize for Continuity:** Conclude with a `context_summary_for_next_chunk` that briefly states what you just covered, setting up for the next section.\n\n"
+            "--- REQUIRED JSON OUTPUT FORMAT ---\n"
+            "{{\n"
+            "  \"narration_segments\": [\n"
+            "    {{\"transcript_text\": \"Let's begin by understanding the core concept. As shown in the document...\", \"highlight_ids\": [\"seg_1\"]}},\n"
+            "    {{\"transcript_text\": \"This table, for instance, illustrates a crucial trend over time.\", \"highlight_ids\": []}},\n"
+            "    {{\"transcript_text\": \"Specifically, we can observe that factors A and B are inversely related.\", \"highlight_ids\": [\"seg_2\", \"seg_3\"]}}\n"
+            "  ],\n"
+            "  \"context_summary_for_next_chunk\": \"We've now completed our deep dive into section X.\"\n"
+            "}}"
+        ))
+    ])
+    return prompt_template
 
 # Primary Gemini instance for summaries (using original API key)
 llm_gemini_summary = ChatGoogleGenerativeAI(
@@ -98,9 +118,9 @@ llm_gemini_narration = None
 if settings.GOOGLE_API_KEY_NARRATION:
     try:
         llm_gemini_narration = ChatGoogleGenerativeAI(
-            model="gemini-2.5-flash",
+            model="gemini-2.5-pro",
             google_api_key=settings.GOOGLE_API_KEY_NARRATION,
-            temperature=0.5
+            temperature=0.7
         )
         logger.info("Secondary Gemini instance initialized for narration")
     except Exception as e:
@@ -331,31 +351,64 @@ async def generate_overview_node(state: GraphState) -> Dict[str, Any]:
         return {"overview_text": response.content}
 
 def persist_initial_state_node(state: GraphState) -> Dict[str, Any]:
-    """Groups data into token-aware chunks and saves state to `narration_bbox` and `raw_data` columns."""
+    """Groups data into token-aware chunks with DYNAMIC sizing based on mode (simple vs detailed)."""
     logger.info(f"NODE[persist_state]: Saving state for doc_id: {state['document_id']}")
     
-    # Greedy packing across the whole document targeting Gemini's safe limit.
-    # We still attach a section_title using the first header encountered in a chunk, otherwise a generic title.
+    # --- DYNAMIC CHUNKING: Adjust chunk size based on narration mode ---
+    user_input = state.get('user_input', '')
+    mode = (user_input or "").strip().lower()
+    
+    # Improved token estimation: 4 characters per token is more accurate for English
+    CHARS_PER_TOKEN = 4
+    
+    # Dynamic token limits based on mode
+    # For detailed mode: smaller chunks allow more elaborate explanations
+    # For simple mode: larger chunks for efficient summarization
+    if mode == "detail":
+        TARGET_CONTENT_TOKEN_LIMIT = 15000  # ~60,000 chars for detailed explanations
+        logger.info("Using DETAILED mode chunking (smaller chunks for comprehensive explanations)")
+    else:  # simple or default
+        TARGET_CONTENT_TOKEN_LIMIT = 30000  # ~120,000 chars for simple summaries
+        logger.info("Using SIMPLE mode chunking (larger chunks for efficient summarization)")
+    
+    CURRENT_CHUNK_CHAR_LIMIT = TARGET_CONTENT_TOKEN_LIMIT * CHARS_PER_TOKEN
+    
+    def token_estimate_from_chars(chars: int) -> int:
+        """More accurate token estimation from character count."""
+        return int(chars / CHARS_PER_TOKEN)
+    
     final_chunks: List[Dict[str, Any]] = []
-    chunk_text, chunk_segs, chunk_title = "", [], None
-    def token_estimate(chars: int) -> int: return int(chars * 0.25)
-
+    chunk_text_raw, chunk_segs, chunk_title = "", [], None
+    
     for seg in state['parsed_data']['text_segments']:
-        seg_text = f'ID: {seg["id"]}, Text: {seg["text"]}\n'
-        next_len = len(chunk_text) + len(seg_text)
-        if token_estimate(next_len) > SAFE_TOKEN_LIMIT and chunk_segs:
-            title = chunk_title or (chunk_segs[0]['text'][:60] + '...')
+        # Prepare segment text for LLM input, including its ID for highlighting
+        seg_text_for_llm = f'ID: {seg["id"]}, Text: "{seg["text"].strip()}"\n'
+        
+        next_len_chars = len(chunk_text_raw) + len(seg_text_for_llm)
+        
+        # Check if adding the next segment exceeds the dynamic character limit
+        if next_len_chars > CURRENT_CHUNK_CHAR_LIMIT and chunk_segs:
+            title = chunk_title or (chunk_segs[0]['text'][:60] + '...')  # Fallback title
             final_chunks.append({"section_title": title, "segments": chunk_segs})
-            print(f"[persist_state] emitted chunk tokens≈{token_estimate(len(chunk_text))}, segs={len(chunk_segs)}")
-            chunk_text, chunk_segs, chunk_title = "", [], None
+            logger.info(f"[persist_state] Emitted chunk: ~{token_estimate_from_chars(len(chunk_text_raw))} tokens, {len(chunk_segs)} segments")
+            
+            # Reset for the new chunk
+            chunk_text_raw, chunk_segs, chunk_title = "", [], None
+        
+        # If the current segment is a header and no title has been set for the current chunk, use it
         if seg.get('label') in ['section_header', 'title'] and not chunk_title:
             chunk_title = seg['text']
-        chunk_text += seg_text
+            
+        chunk_text_raw += seg_text_for_llm
         chunk_segs.append(seg)
+    
+    # Add any remaining segments as the last chunk
     if chunk_segs:
         title = chunk_title or (chunk_segs[0]['text'][:60] + '...')
         final_chunks.append({"section_title": title, "segments": chunk_segs})
-        print(f"[persist_state] emitted chunk tokens≈{token_estimate(len(chunk_text))}, segs={len(chunk_segs)}")
+        logger.info(f"[persist_state] Emitted final chunk: ~{token_estimate_from_chars(len(chunk_text_raw))} tokens, {len(chunk_segs)} segments")
+    
+    logger.info(f"[persist_state] Total chunks created: {len(final_chunks)} using mode '{mode}'")
 
     overview_obj = {"transcript_text": state['overview_text'], "duration": len(state['overview_text'].split()) * 200}
     
@@ -380,30 +433,43 @@ def persist_initial_state_node(state: GraphState) -> Dict[str, Any]:
     return {"final_narration_output": narration_bbox_payload}
 
 async def generate_narration_chunk_node(state: Dict) -> Dict[str, Any]:
-    """Generates narration for a chunk with secondary Gemini-first, then OpenRouter fallback."""
+    """Generates narration for a chunk using refined prompt templates with ChatPromptTemplate."""
     chunk = state['current_chunk_data']
     context = state['current_context']
     user_input = state['user_input']
+    
   
     clean_text_input = "\n".join([f'ID: {seg["id"]}, Text: "{seg["text"].strip()}"' for seg in chunk['segments']])
-    print("clean_text_input",clean_text_input)
+    logger.info(f"[narration] Processing chunk with {len(chunk['segments'])} segments")
 
-    # Build prompt from selected template
+    # Build prompt from selected template using ChatPromptTemplate
     mode = (user_input or "").strip().lower()
     use_simple = mode == "simple"
-    prompt_text = build_simple_prompt(context, chunk, clean_text_input, user_input) if use_simple else build_detailed_prompt(context, chunk, clean_text_input, user_input)
-    print(f"[narration] using_template={'SIMPLE' if use_simple else 'DETAILED'}")
+    
+    if use_simple:
+        prompt_template = build_simple_prompt(context, chunk, clean_text_input, user_input)
+    else:
+        prompt_template = build_detailed_prompt(context, chunk, clean_text_input, user_input)
+    
+    # Format messages from template
+    messages = prompt_template.format_messages()
+    
+    logger.info(f"[narration] Using {'SIMPLE' if use_simple else 'DETAILED'} template for narration")
     
     # First, try secondary Gemini instance if available
     if llm_gemini_narration:
         try:
             logger.info("NODE[narration]: Attempting with secondary Gemini instance...")
-            response = await llm_gemini_narration.ainvoke(prompt_text)
+            # Use .ainvoke with the list of messages from ChatPromptTemplate
+            response = await llm_gemini_narration.ainvoke(messages)
             content = response.content.strip().replace("```json", "").replace("```", "")
             narration_result = json.loads(content)
-            logger.info("NODE[narration]: Successfully generated narration with secondary Gemini.")
-            print("narration_result (Gemini):", narration_result)
+            logger.info("NODE[narration]: ✅ Successfully generated narration with secondary Gemini.")
+            logger.info(f"Generated {len(narration_result.get('narration_segments', []))} narration segments")
             return {"narration_result": narration_result}
+        except json.JSONDecodeError as e:
+            logger.error(f"NODE[narration]: JSON decode error from Gemini: {e}. Raw content: {content[:200]}")
+            logger.warning("Falling back to OpenRouter...")
         except Exception as e:
             logger.warning(f"NODE[narration]: Secondary Gemini failed: {e}. Falling back to OpenRouter...")
     
@@ -411,27 +477,33 @@ async def generate_narration_chunk_node(state: Dict) -> Dict[str, Any]:
     for model_name, model_info in NARRATION_MODELS_CONFIG.items():
         try:
             logger.info(f"NODE[narration]: Attempting with LLM '{model_name}' via OpenRouter...")
-            # Call the OpenRouter API using OpenAI SDK, offloaded to a thread to avoid blocking
+            
             def _call_openrouter():
+                # Convert LangChain messages to OpenAI SDK format
+                openrouter_messages = [
+                    {"role": "system" if isinstance(m, SystemMessage) else "user", "content": m.content}
+                    for m in messages
+                ]
                 return openrouter_client.chat.completions.create(
                     extra_headers=openrouter_headers,
                     extra_body={},
                     model=model_info['model'],
-                    messages=[
-                        {"role": "user", "content": prompt_text}
-                    ],
+                    messages=openrouter_messages,
                 )
 
             completion = await asyncio.to_thread(_call_openrouter)
             content = completion.choices[0].message.content if completion and completion.choices else "{}"
             narration_result = json.loads(content.strip().replace("```json", "").replace("```", ""))
-            logger.info(f"NODE[narration]: Successfully generated narration with '{model_name}'.")
-            print("narration_result (OpenRouter):",narration_result)
+            logger.info(f"NODE[narration]: ✅ Successfully generated narration with '{model_name}'.")
+            logger.info(f"Generated {len(narration_result.get('narration_segments', []))} narration segments")
             return {"narration_result": narration_result}
+        except json.JSONDecodeError as e:
+            logger.error(f"NODE[narration]: JSON decode error from {model_name}: {e}. Raw content: {content[:200]}")
+            logger.warning(f"Trying next model...")
         except Exception as e:
             logger.warning(f"NODE[narration]: LLM '{model_name}' failed: {e}. Trying next model.")
 
-    raise Exception("All narration models failed (both Gemini and OpenRouter).")
+    raise Exception("All narration models failed (both Gemini and OpenRouter). Please check logs for details.")
 
 # --- 4. Main Service Class ---
 

@@ -165,7 +165,6 @@ export const UploadPage: React.FC = () => {
                   <div className="flex flex-col sm:flex-row gap-4">
                     {[
                       { value: 'simple', label: 'Simple', description: 'Quick overview and key points' },
-                      { value: 'medium', label: 'Medium', description: 'Balanced explanation with examples' },
                       { value: 'detail', label: 'Detailed', description: 'Comprehensive analysis and deep insights' }
                     ].map((option) => (
                       <motion.label
@@ -183,7 +182,7 @@ export const UploadPage: React.FC = () => {
                           name="type"
                           value={option.value}
                           checked={type === option.value}
-                          onChange={(e) => setType(e.target.value as 'simple' | 'medium' | 'detail')}
+                          onChange={(e) => setType(e.target.value as 'simple' | 'detail')}
                           className="sr-only"
                         />
                         <div className="text-center">
@@ -219,7 +218,7 @@ export const UploadPage: React.FC = () => {
                   <textarea
                     value={extraInput}
                     onChange={(e) => setExtraInput(e.target.value)}
-                    placeholder="E.g., Focus on the technical concepts, explain diagrams in detail, create practice questions..."
+                    placeholder="E.g., Focus on the technical concepts/theory  "
                     className="w-full h-32 p-4 bg-gray-800/50 border border-purple-500/30 rounded-xl text-white placeholder-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all resize-none"
                   />
                 </GlassCard>
