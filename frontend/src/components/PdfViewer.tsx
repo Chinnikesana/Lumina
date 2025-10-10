@@ -108,23 +108,23 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
 
   return (
     <div ref={scrollContainerRef} className="w-full h-full overflow-y-auto bg-gray-100 relative">
-      <div style={{ minWidth: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{ minWidth: '90%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <Document
           file={resource_url}
           onLoadSuccess={onDocumentLoadSuccess}
-          onLoadError={(error) => {
-            console.error('PDF load error:', error);
-            // Handle worker errors that cause the sendWithPromise issue
-            if (error.message?.includes('sendWithPromise') || error.message?.includes('Worker')) {
-              console.warn('PDF worker error detected, attempting to reinitialize...');
-              // Try to reinitialize the worker
-              try {
-                pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js`;
-              } catch (e) {
-                console.error('Failed to reinitialize PDF worker:', e);
-              }
-            }
-          }}
+          // onLoadError={(error) => {
+          //   console.error('PDF load error:', error);
+          //   // Handle worker errors that cause the sendWithPromise issue
+          //   if (error.message?.includes('sendWithPromise') || error.message?.includes('Worker')) {
+          //     console.warn('PDF worker error detected, attempting to reinitialize...');
+          //     // Try to reinitialize the worker
+          //     try {
+          //       pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js`;
+          //     } catch (e) {
+          //       console.error('Failed to reinitialize PDF worker:', e);
+          //     }
+          //   }
+          // }}
           scale={1.5} 
           rotate={0}
         >

@@ -36,7 +36,7 @@ const NotesPanel: React.FC<NotesPanelProps> = ({ open, onClose, noticeContent, s
           <h3 className="text-lg font-semibold text-white">Notes</h3>
           <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">✕</button>
         </div>
-        <div className="flex items-center space-x-2 mb-4">
+        {/* <div className="flex items-center space-x-2 mb-4">
           <button className="p-2 text-gray-400 hover:text-white hover:bg-gray-800/50 rounded transition-colors">
             <Bold className="w-4 h-4" />
           </button>
@@ -49,7 +49,7 @@ const NotesPanel: React.FC<NotesPanelProps> = ({ open, onClose, noticeContent, s
           <button className="p-2 text-gray-400 hover:text-white hover:bg-gray-800/50 rounded transition-colors">
             <List className="w-4 h-4" />
           </button>
-        </div>
+        </div> */}
       </div>
 
       <div className="flex-1 p-4">
@@ -61,7 +61,7 @@ const NotesPanel: React.FC<NotesPanelProps> = ({ open, onClose, noticeContent, s
         />
       </div>
 
-      <div className="p-4 border-t border-purple-500/30 space-y-2">
+      <div className="p-4 border-t border-purple-500/30 space-y-2 flex flex-col">
         <AnimatedButton 
           variant="primary" 
           size="sm" 

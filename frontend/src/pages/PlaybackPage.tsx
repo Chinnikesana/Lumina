@@ -724,7 +724,7 @@ export const PlaybackPage: React.FC = () => {
             <LogOut className="w-4 h-4" />
           </motion.button> */}
                <div className=" flex items-center justify-between">
-                    <AnimatedButton size="sm" variant="outline" onClick={handleGenerateTest}>
+                    <AnimatedButton className="bg-purple-500/20" size="sm" variant="outline" onClick={handleGenerateTest}>
                       {testLoading ? 'Generating…' : 'Generate Knowledge Test'}
                     </AnimatedButton>
                   </div>
@@ -777,9 +777,9 @@ export const PlaybackPage: React.FC = () => {
             <AnimatedButton
               variant="primary"
               onClick={handlePlayPause}
-              className="w-16 h-16 rounded-full flex items-center justify-center shadow-2xl shadow-purple-500/50 hover:scale-110 transition-transform"
+              className="w-8 h-10 rounded-full flex items-center justify-center shadow-2xl shadow-purple-500/50 hover:scale-110 transition-transform"
             >
-              {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
+              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-1" />}
             </AnimatedButton>
           </motion.div>
 
