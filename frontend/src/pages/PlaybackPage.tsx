@@ -5,7 +5,7 @@ import {
   ArrowLeft, 
   Play, 
   Pause, 
-  SkipForward, 
+  
   MessageSquare, 
   FileText,
   StickyNote,
@@ -74,6 +74,7 @@ export const PlaybackPage: React.FC = () => {
   // --- VOICE SELECTION STATE ---
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [selectedVoice, setSelectedVoice] = useState<SpeechSynthesisVoice | null>(null);
+  const userSelectedVoiceRef = React.useRef<boolean>(false); // Track if user manually selected a voice
 
   // --- UI STATE ---
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -84,14 +85,14 @@ export const PlaybackPage: React.FC = () => {
   const [testLoading, setTestLoading] = useState(false);
   const [testQuestions, setTestQuestions] = useState<MCQ[] | null>(null);
 
-  // Sync state for PDF highlighting/scrolling
   const [currentBBoxIndex, setCurrentBBoxIndex] = useState<Record<string, Coordinate>>({});
   const [activeHighlightIDs, setActiveHighlightIDs] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [currentScrollTargetID, setCurrentScrollTargetID] = useState<string>('');
   const overviewQueuedRef = React.useRef<boolean>(false);
   const [currentSpeakingId, setCurrentSpeakingId] = useState<string>("");
-  const activeTranscriptRef = React.useRef<HTMLDivElement>(null);
+  const activeTranscriptRef = React.useRef<HTMLDivElement | null>(null);
+  const transcriptListRef = React.useRef<HTMLDivElement | null>(null);
 
   // Initialize from navigation state (overview + resource_url), fetch PDF URL if needed. SSE only for fresh uploads.
   useEffect(() => {
@@ -269,25 +270,55 @@ export const PlaybackPage: React.FC = () => {
     if (resource_url) setLoading(false);
   }, [resource_url]);
 
-  // --- TELEPROMPTER AUTO-SCROLL: Enhanced smooth scrolling ---
-  useEffect(() => {
-    if (activeTranscriptRef.current) {
-      // Enhanced teleprompter-style scrolling that keeps the active transcript perfectly centered
-      activeTranscriptRef.current.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'center',
-        inline: 'nearest' 
+  // --- TELEPROMPTER AUTO-SCROLL: Manual scrolling with precise control ---
+  // Using useLayoutEffect to ensure refs are updated before scroll
+  React.useLayoutEffect(() => {
+    if (activeTranscriptRef.current && transcriptListRef.current) {
+      const activeElement = activeTranscriptRef.current;
+      const scrollParent = transcriptListRef.current;
+
+      // Calculate the desired scroll position to center the active element
+      const parentRect = scrollParent.getBoundingClientRect();
+      const childRect = activeElement.getBoundingClientRect();
+
+      // Calculate scroll amount to center the child within the parent's visible area
+      // We want the center of the child to align with the center of the parent
+      const scrollAmount = (childRect.top + childRect.height / 2) - (parentRect.top + parentRect.height / 2);
+
+      console.log('🎯 Teleprompter scroll:', {
+        currentSpeakingId,
+        scrollAmount,
+        parentTop: parentRect.top,
+        childTop: childRect.top,
+        parentHeight: parentRect.height,
+        childHeight: childRect.height
+      });
+
+      // Use scrollBy for precise control over the scroll position
+      scrollParent.scrollBy({
+        top: scrollAmount,
+        behavior: 'smooth'
       });
       
       // Add a subtle highlight animation for better visual feedback
-      activeTranscriptRef.current.style.transform = 'scale(1.02)';
-      setTimeout(() => {
-        if (activeTranscriptRef.current) {
-          activeTranscriptRef.current.style.transform = 'scale(1)';
+      activeElement.style.transform = 'scale(1.02)';
+      const timer = setTimeout(() => {
+        if (activeElement) {
+          activeElement.style.transform = 'scale(1)';
         }
       }, 200);
+
+      return () => clearTimeout(timer);
+    } else {
+      console.log('⚠️ Teleprompter scroll skipped:', {
+        currentSpeakingId,
+        hasActiveRef: !!activeTranscriptRef.current,
+        hasListRef: !!transcriptListRef.current
+      });
     }
   }, [currentSpeakingId]);
+
+  
 
   // Simple TTS queue with sync metadata using enriched segments
   const ttsQueueRef = React.useRef<Array<NarrationSegment>>([]);
@@ -296,8 +327,13 @@ export const PlaybackPage: React.FC = () => {
   const speakNext = React.useCallback(() => {
     if (speakingRef.current) return;
     const nextItem = ttsQueueRef.current.shift();
-    if (!nextItem) return;
+    if (!nextItem) {
+      // Queue is empty - clear highlight only if nothing left to speak
+      setCurrentSpeakingId("");
+      return;
+    }
     speakingRef.current = true;
+    // Set new ID immediately - no gap for teleprompter
     setCurrentSpeakingId(nextItem.id);
     // 1) Trigger PDF sync
     const first = nextItem.highlight_ids?.[0];
@@ -317,11 +353,15 @@ export const PlaybackPage: React.FC = () => {
     
     utter.onend = () => {
       speakingRef.current = false;
-      setCurrentSpeakingId("");
+      // Don't clear currentSpeakingId here - it causes teleprompter gap
+      // The next speakNext() call will set the new ID immediately
       speakNext();
     };
     window.speechSynthesis.speak(utter);
-  }, [currentBBoxIndex]); // Removed selectedVoice from deps to prevent restart on voice change
+  }, [currentBBoxIndex, selectedVoice]); // Removed selectedVoice from deps to prevent restart on voice change
+  
+  
+  
   const enqueueTTS = (segment: NarrationSegment) => {
     if (!segment || !segment.transcript_text) return;
     ttsQueueRef.current.push(segment);
@@ -333,7 +373,7 @@ export const PlaybackPage: React.FC = () => {
       enqueueTTS(segment);
     } else {
       pendingRef.current.push(segment);
-    }
+    } 
   };
 
   // Transcript list now driven directly from narrationSegments in JSX
@@ -385,19 +425,21 @@ export const PlaybackPage: React.FC = () => {
     }
   }, [activeTab, doc_id, summaryDataState, summaryLoading]);
 
-  // --- VOICE SELECTION: Load available voices ---
+  // --- VOICE LOADING: Load available voices on mount ---
   useEffect(() => {
     const loadVoices = () => {
       const voices = window.speechSynthesis.getVoices();
       if (voices.length > 0) {
+        console.log("Available voices:", voices);
         setAvailableVoices(voices);
-        // Set default voice (prefer English voices)
-        const defaultVoice = voices.find(v => v.lang.startsWith('en')) || voices[0];
-        setSelectedVoice(defaultVoice);
+        // Only set default voice if user hasn't manually selected one
+        if (!userSelectedVoiceRef.current) {
+          const defaultVoice = voices.find(v => v.lang.startsWith('en')) || voices[0];
+          setSelectedVoice(defaultVoice);
+        }
       }
     };
 
-    // Load voices immediately if available
     loadVoices();
 
     // Also listen for the voiceschanged event (voices load asynchronously)
@@ -503,13 +545,9 @@ export const PlaybackPage: React.FC = () => {
       // Pausing: cancel current speech and reset speaking state
       try { window.speechSynthesis.cancel(); } catch {}
       speakingRef.current = false;
-      setCurrentSpeakingId("");
+      // setCurrentSpeakingId("");
       setActiveHighlightIDs([]);
     }
-  };
-
-  const handleSkip = () => {
-    setCurrentTime(prev => Math.min(prev + 5, 25));
   };
 
   const handleSendMessage = async () => {
@@ -555,9 +593,6 @@ export const PlaybackPage: React.FC = () => {
   };
 
 
-
-
-
   const handleGenerateTest = async () => {
     if (!doc_id) return;
     setTestLoading(true);
@@ -591,40 +626,6 @@ export const PlaybackPage: React.FC = () => {
     { id: 'qa', label: 'Q&A', icon: MessageSquare }
   ];
 
-
-  // When Summary tab is opened, fetch existing summary first, then generate if needed
-  // useEffect(() => {
-  //   if (activeTab === 'summary' && !summaryDataState && !summaryLoading && doc_id) {
-  //     setSummaryLoading(true);
-  //     console.log("reading sumamry from useeffect")
-      
-  //     // First, try to GET existing summary
-      
-  //     // const resp = await summaryAPI.getSummary(doc_id);
-  //     // if (resp?.summary) setSummaryDataState(resp.summary);
-  //     summaryAPI.getSummary(doc_id)
-  //       .then((resp) => {
-  //         if (resp.summary && (resp.summary.narrative_summary || resp.summary.key_points)) {
-  //           // Summary exists, use it
-  //           setSummaryDataState(resp.summary);
-  //         } else {
-  //           // No summary exists, generate new one
-  //           return summaryAPI.generateSummary(doc_id);
-  //         }
-  //       })
-  //       .then((resp) => {
-  //         // This runs only if we generated a new summary
-  //         if (resp) {
-  //           setSummaryDataState(resp.summary || null);
-  //           console.log("summary fetched:",resp.summary)
-  //         }
-  //       })
-  //       .catch((err) => {
-  //         console.error('Summary error:', err);
-  //       })
-  //       .finally(() => setSummaryLoading(false));
-  //   }
-  // }, [activeTab, doc_id, summaryDataState, summaryLoading]);
 
   const summaryChecking=async()=>{
     if (activeTab === 'summary' && !summaryDataState && !summaryLoading && doc_id) {
@@ -686,9 +687,16 @@ export const PlaybackPage: React.FC = () => {
                 onChange={(e) => {
                   const voice = availableVoices.find(v => v.name === e.target.value);
                   setSelectedVoice(voice || null);
+                  userSelectedVoiceRef.current = true; 
+                  console.log("Selected voice:", voice, userSelectedVoiceRef.current);
+                  
+                  // Mark that user has manually selected a voice
                 }}
-                className="bg-gray-800/70 border border-purple-500/30 rounded-lg px-3 py-1.5 text-sm text-gray-200 hover:border-purple-400/50 focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all duration-200 max-w-[180px] backdrop-blur-sm"
-                title="Select Voice"
+                disabled={isPlaying && speakingRef.current} // Disable during active narration
+                className={`bg-gray-800/70 border border-purple-500/30 rounded-lg px-3 py-1.5 text-sm text-gray-200 hover:border-purple-400/50 focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all duration-200 max-w-[180px] backdrop-blur-sm ${
+                  isPlaying && speakingRef.current ? 'opacity-50 cursor-not-allowed' : ''
+                }`}
+                title={isPlaying && speakingRef.current ? "Pause narration to change voice" : "Select Voice"}
               >
                 <option value="" className="bg-gray-800 text-gray-200">Default Voice</option>
                 {availableVoices.map((voice) => (
@@ -710,19 +718,7 @@ export const PlaybackPage: React.FC = () => {
             <span className="hidden sm:block">Notes</span>
           </AnimatedButton>
           
-          {/* <div className="flex items-center space-x-2 text-gray-300">
-            <User className="w-4 h-4" />
-            <span className="hidden sm:block text-sm">{user?.email}</span>
-          </div> */}
-          
-          {/* <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={logout}
-            className="p-2 text-gray-400 hover:text-red-400 transition-colors"
-          >
-            <LogOut className="w-4 h-4" />
-          </motion.button> */}
+       
                <div className=" flex items-center justify-between">
                     <AnimatedButton className="bg-purple-500/20" size="sm" variant="outline" onClick={handleGenerateTest}>
                       {testLoading ? 'Generating…' : 'Generate Knowledge Test'}
@@ -852,18 +848,16 @@ export const PlaybackPage: React.FC = () => {
                 >
                   <h3 className="text-lg font-semibold text-white mb-2">Live Transcript</h3>
               
-                  <div className="space-y-3 h-full overflow-y-auto custom-scrollbar">
+                  <div ref={transcriptListRef} className="space-y-3 h-full overflow-y-auto custom-scrollbar">
                     {narrationSegments.map((seg) => {
                       const isActive = seg.id === currentSpeakingId;
+                      if (isActive) {
+                        console.log('✅ Active segment found:', seg.id, seg.transcript_text.substring(0, 30));
+                      }
                       return (
                         <motion.div
                           key={seg.id}
-                          ref={isActive ? activeTranscriptRef : null}
-                          className={`p-3 rounded-lg transition-all duration-500 ease-in-out transform ${
-                            isActive
-                              ? 'bg-blue-500/20 border border-blue-500/30 shadow-lg shadow-blue-500/20 scale-105'
-                              : 'bg-gray-800/30 border border-gray-700/50 hover:bg-gray-700/40 scale-100'
-                          }`}
+                          className={`transition-all duration-500 ease-in-out`}
                           style={{
                             scrollMarginTop: '50vh', // Ensures perfect centering during scroll
                             scrollMarginBottom: '50vh'
@@ -871,11 +865,16 @@ export const PlaybackPage: React.FC = () => {
                           animate={isActive ? { scale: 1.02 } : { scale: 1 }}
                           transition={{ duration: 0.5, ease: 'easeInOut' }}
                         >
-                          <p className={`text-sm mt-1 ${
-                            isActive ? 'text-white font-medium' : 'text-gray-300'
-                          }`}>
-                            {seg.transcript_text}
-                          </p>
+                          <div
+                            ref={isActive ? activeTranscriptRef : null}
+                            className={`p-3 rounded-lg transform ${
+                              isActive
+                                ? 'bg-blue-500/20 border border-blue-500/30 shadow-lg shadow-blue-500/20 scale-105'
+                                : 'bg-gray-800/30 border border-gray-700/50 hover:bg-gray-700/40 scale-100'
+                            }`}
+                          >
+                            <p className="text-sm text-gray-200 leading-relaxed">{seg.transcript_text}</p>
+                          </div>
                         </motion.div>
                       );
                     })}
