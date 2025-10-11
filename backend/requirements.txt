@@ -2,7 +2,7 @@
 fastapi
 uvicorn[standard]
 
-# Database & ORM
+# Database & ORM`1
 sqlalchemy[asyncio]
 asyncpg
 pgvector

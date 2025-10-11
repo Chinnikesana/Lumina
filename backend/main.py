@@ -152,7 +152,7 @@ if __name__ == "__main__":
     try:
         import uvicorn
         import os
-        PORT = int(os.getenv("PORT", 8000))
+        PORT = int(os.getenv("PORT", 8080))
 
 
         # ✅ Check first before running
@@ -165,14 +165,15 @@ if __name__ == "__main__":
         print(f"📚 API Documentation: http://0.0.0.0:{PORT}/docs")
         print(f"🔄 Auto-reload: {'Enabled' if settings.ENVIRONMENT == 'development' else 'Disabled'}")
         
-        uvicorn.run(
-            "main:app",
-            host="0.0.0.0",
-            port=PORT,
-            reload=True if settings.ENVIRONMENT == "development" else False,
-            log_level="info",
-            access_log=False
-        )
+        # uvicorn.run(
+        #     "main:app",
+        #     host="0.0.0.0",
+        #     port=PORT,
+        #     reload=True if settings.ENVIRONMENT == "development" else False,
+        #     log_level="info",
+        #     access_log=False
+        # )
+        uvicorn.run(app, host="0.0.0.0", port=PORT)
 
     except ImportError as e:
         print(f"❌ Failed to import uvicorn: {e}")
