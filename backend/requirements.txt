@@ -39,8 +39,7 @@ pymupdf
 aiofiles
 
 # Additional Tools
-fast-agent-mcp
-uv
+
 huggingface_hub[hf_xet]
 hf_xet
 
