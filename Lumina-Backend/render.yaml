@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: lumina-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand:  uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: ANON_KEY
+        sync: false
+      - key: SERVICE_ROLE_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY2
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ALGORITHM
+        sync: false
+      - key: JWT_EXPIRE_MINUTES
+        sync: false
+      - key: ENVIRONMENT
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY_NARRATION
+        sync: false
+    
