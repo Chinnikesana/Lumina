@@ -113,7 +113,7 @@ export const LandingPage: React.FC = () => {
               rotate: { duration: 8, repeat: Infinity, ease: "linear" },
               scale: { duration: 2, repeat: Infinity }
             }}
-            className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg shadow-yellow-500/25"
+            className=""
           >
             <Zap className="w-8 h-8 text-white" />
           </motion.div>
@@ -150,7 +150,7 @@ export const LandingPage: React.FC = () => {
               repeat: Infinity,
               ease: "easeInOut"
             }}
-            className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/25"
+            className=""
           >
             <BookOpen className="w-8 h-8 text-white" />
           </motion.div>

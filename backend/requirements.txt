@@ -43,6 +43,9 @@ aiofiles
 huggingface_hub[hf_xet]
 hf_xet
 
+openai>=1.0.0
+
+
 
 pydantic[email]
 
